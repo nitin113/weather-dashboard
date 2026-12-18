@@ -29,6 +29,9 @@
     {% if city %}
     <h2>You searched for: {{ city }}</h2>
 {% endif %}
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
     <div class="weather-card">
     <h2>Lucknow</h2>
     <h1>28°C</h1>
