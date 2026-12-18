@@ -16,36 +16,36 @@
 
     <p>Check the current weather of your city</p>
 
-   <form action="/" method="POST">
-    <input
-        type="text"
-        name="city"
-        placeholder="Enter city name"
-        required
-    >
+    <form action="/" method="POST">
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter city name"
+            required
+        >
 
-    <button type="submit">Get Weather</button>
-</form>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
     {% if city %}
-    <h2>You searched for: {{ city }}</h2>
-{% endif %}
-{% if error %}
-    <p>{{ error }}</p>
-{% endif %}
-    <div class="weather-card">
-    <h2>Lucknow</h2>
-    <h1>28°C</h1>
-    <p>☀️ Sunny</p>
-    <p>Humidity: 45%</p>
-    <p>Wind Speed: 12 km/h</p>
+        <h2>You searched for: {{ city }}</h2>
+    {% endif %}
+
+    {% if weather %}
+    <div class="weather-info">
+        <h2>{{ city }}</h2>
+
+        <h1>{{ weather.current.temperature_2m }} °C</h1>
+
+        <p>Humidity: {{ weather.current.relative_humidity_2m }} %</p>
+
+        <p>Wind Speed: {{ weather.current.wind_speed_10m }} km/h</p>
     </div>
-
-    <h1>Today's Weather</h1>
-
-    <p> Get Real-time Weather Updates For Your City</p>
-
-    <button>Get Weather</button>
-
+{% endif %}
 </body>
 
 </html>
