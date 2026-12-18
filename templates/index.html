@@ -16,12 +16,19 @@
 
     <p>Check the current weather of your city</p>
 
-    <form>
-        <input type="text" placeholder="Enter city name">
+   <form action="/" method="POST">
+    <input
+        type="text"
+        name="city"
+        placeholder="Enter city name"
+        required
+    >
 
-        <button type="submit">Search Weather</button>
-    </form>
-
+    <button type="submit">Get Weather</button>
+</form>
+    {% if city %}
+    <h2>You searched for: {{ city }}</h2>
+{% endif %}
     <div class="weather-card">
     <h2>Lucknow</h2>
     <h1>28°C</h1>
