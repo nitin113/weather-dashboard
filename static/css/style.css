@@ -1,0 +1,67 @@
+/* Basic page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #d6eaf8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* Main heading */
+h1 {
+    color: #1a5276;
+    margin-top: 50px;
+    font-size: 42px;
+}
+
+/* Paragraph */
+p {
+    color: #555;
+    font-size: 18px;
+}
+
+/* Search input */
+input {
+    padding: 12px;
+    width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Search button */
+button {
+    padding: 12px 20px;
+    background-color:  #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #1a5276;
+}
+.weather-card {
+    background-color: white;
+    width: 300px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.weather-card h2 {
+    color: #1a5276;
+}
+
+.weather-card h1 {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.weather-card p {
+    font-size: 16px;
+}
