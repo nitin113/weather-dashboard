@@ -154,3 +154,30 @@ button:hover {
         font-size: 40px;
     }
 }
+/* Loading Message */
+#loading {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Loading Animation */
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+    }
+}

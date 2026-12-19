@@ -26,6 +26,9 @@
 
         <button type="submit">Get Weather</button>
     </form>
+    <div id="loading" style="display: none;">
+    ⏳ Fetching weather data...
+</div>
 
     {% if error %}
         <p>{{ error }}</p>
@@ -44,6 +47,15 @@
         <p>Wind Speed: {{ weather.current.wind_speed_10m }} km/h</p>
     </div>
 {% endif %}
+<script>
+    document.querySelector("form").addEventListener("submit", function() {
+        document.getElementById("loading").style.display = "block";
+        
+        window.addEventListener("pageshow", function() {
+    document.getElementById("loading").style.display = "none";
+});
+    });
+</script>
 </body>
 
 </html>
