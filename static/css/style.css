@@ -1,10 +1,10 @@
-/* Basic page styling */
 body {
     font-family: Arial, sans-serif;
-    background-color: #d6eaf8;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
     margin: 0;
     padding: 0;
     text-align: center;
+    min-height: 100vh;
 }
 
 /* Main heading */
@@ -44,24 +44,113 @@ button {
 button:hover {
     background-color: #1a5276;
 }
+/* Weather Card */
 .weather-card {
-    background-color: white;
-    width: 300px;
+    background: rgba(255, 255, 255, 0.92);
+    width: 320px;
     margin: 40px auto;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
 }
 
+.weather-card:hover {
+    transform: translateY(-5px);
+}
+
+/* City Name */
 .weather-card h2 {
     color: #1a5276;
+    font-size: 28px;
 }
 
+/* Temperature */
 .weather-card h1 {
-    font-size: 45px;
+    color: #21618c;
+    font-size: 50px;
     margin: 15px 0;
 }
 
+/* Weather Details */
 .weather-card p {
-    font-size: 16px;
+    color: #444;
+    font-size: 17px;
+    margin: 12px 0;
+}
+/* Main heading */
+body > h1 {
+    color: #ffffff;
+    font-size: 46px;
+    margin-top: 50px;
+}
+
+/* Subtitle */
+body > p {
+    color: #dbeafe;
+    font-size: 19px;
+}
+
+/* Searched city text */
+body > h2 {
+    color: #ffffff;
+    font-size: 24px;
+}
+/* Search form */
+form {
+    margin-top: 25px;
+}
+
+/* Input focus effect */
+input:focus {
+    outline: none;
+    border: 2px solid #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+/* Button improvement */
+button {
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background-color: #219150;
+    transform: translateY(-2px);
+}
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+
+    body > h1 {
+        font-size: 32px;
+        margin-top: 35px;
+    }
+
+    body > p {
+        font-size: 16px;
+    }
+
+    form {
+        padding: 0 15px;
+    }
+
+    input {
+        width: 90%;
+        box-sizing: border-box;
+        margin-bottom: 12px;
+    }
+
+    button {
+        width: 90%;
+    }
+
+    .weather-card {
+        width: 80%;
+        padding: 20px;
+    }
+
+    .weather-card h1 {
+        font-size: 40px;
+    }
 }
