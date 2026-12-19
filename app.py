@@ -12,11 +12,15 @@ def get_weather(latitude, longitude):
         "timezone": "Asia/Kolkata",
     }
 
-    response = requests.get(url, params=params)
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()
 
-    weather_data = response.json()
+        weather_data = response.json()
+        return weather_data
 
-    return weather_data
+    except requests.exceptions.RequestException:
+        return None
 
 
 def get_coordinates(city):
@@ -24,14 +28,19 @@ def get_coordinates(city):
 
     params = {"name": city, "count": 1, "language": "en", "format": "json"}
 
-    response = requests.get(url, params=params)
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()
 
-    data = response.json()
+        data = response.json()
 
-    if "results" in data:
-        return data["results"][0]
+        if "results" in data:
+            return data["results"][0]
 
-    return None
+        return None
+
+    except requests.exceptions.RequestException:
+        return None
 
 
 def get_weather_condition(code):
@@ -88,12 +97,13 @@ def home():
 
                 weather = get_weather(latitude, longitude)
 
-                weather_code = weather["current"]["weather_code"]
-
-                condition, icon = get_weather_condition(weather_code)
-
+                if weather:
+                    weather_code = weather["current"]["weather_code"]
+                    condition, icon = get_weather_condition(weather_code)
+                else:
+                    error = "Unable to fetch weather. Please check your internet connection."
             else:
-                error = "City not found. Please try again."
+                error = "City not found or unable to connect. Please try again."
 
     return render_template(
         "index.html",
