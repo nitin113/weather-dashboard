@@ -8,7 +8,7 @@ def get_weather(latitude, longitude):
     params = {
         "latitude": latitude,
         "longitude": longitude,
-        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m",
+        "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
         "timezone": "Asia/Kolkata",
     }
 
@@ -34,6 +34,32 @@ def get_coordinates(city):
     return None
 
 
+def get_weather_condition(code):
+
+    weather_conditions = {
+        0: ("Clear Sky", "☀️"),
+        1: ("Mainly Clear", "🌤️"),
+        2: ("Partly Cloudy", "⛅"),
+        3: ("Cloudy", "☁️"),
+        45: ("Foggy", "🌫️"),
+        48: ("Foggy", "🌫️"),
+        51: ("Drizzle", "🌦️"),
+        53: ("Drizzle", "🌦️"),
+        55: ("Drizzle", "🌦️"),
+        61: ("Rainy", "🌧️"),
+        63: ("Rainy", "🌧️"),
+        65: ("Heavy Rain", "🌧️"),
+        71: ("Snowy", "❄️"),
+        73: ("Snowy", "❄️"),
+        75: ("Heavy Snow", "❄️"),
+        95: ("Thunderstorm", "⛈️"),
+        96: ("Thunderstorm", "⛈️"),
+        99: ("Thunderstorm", "⛈️"),
+    }
+
+    return weather_conditions.get(code, ("Unknown", "❓"))
+
+
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
@@ -44,6 +70,8 @@ def home():
     city = ""
     error = ""
     weather = None
+    condition = None
+    icon = None
 
     if request.method == "POST":
         city = request.form.get("city", "").strip()
@@ -60,10 +88,21 @@ def home():
 
                 weather = get_weather(latitude, longitude)
 
+                weather_code = weather["current"]["weather_code"]
+
+                condition, icon = get_weather_condition(weather_code)
+
             else:
                 error = "City not found. Please try again."
 
-    return render_template("index.html", city=city, error=error, weather=weather)
+    return render_template(
+        "index.html",
+        city=city,
+        error=error,
+        weather=weather,
+        condition=condition,
+        icon=icon,
+    )
 
 
 if __name__ == "__main__":
