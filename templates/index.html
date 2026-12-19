@@ -43,18 +43,34 @@
         <h2>{{ city }}</h2>
         <h1>{{ weather.current.temperature_2m }} °C</h1>
         <p>{{ icon }} {{ condition }}</p>
-        <p>Humidity: {{ weather.current.relative_humidity_2m }} %</p>
-        <p>Wind Speed: {{ weather.current.wind_speed_10m }} km/h</p>
+        <p>🌡️ Feels Like: {{ weather.current.apparent_temperature }} °C</p>
+        <p>💧 Humidity: {{ weather.current.relative_humidity_2m }} %</p>
+        <p>💨 Wind Speed: {{ weather.current.wind_speed_10m }} km/h</p>
+        <p>🕒 Last Updated: {{ weather.current.time }}</p>
+        <p>🕐 Current Time: <span id="current-time"></span></p>
     </div>
 {% endif %}
 <script>
+    // Loading message show karna
     document.querySelector("form").addEventListener("submit", function() {
         document.getElementById("loading").style.display = "block";
-        
-        window.addEventListener("pageshow", function() {
-    document.getElementById("loading").style.display = "none";
-});
     });
+
+    // Page load hone par loading hide karna
+    window.addEventListener("pageshow", function() {
+        document.getElementById("loading").style.display = "none";
+    });
+
+    // Current time show karna
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById("current-time").textContent =
+            now.toLocaleTimeString("en-IN");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
 </script>
 </body>
 
