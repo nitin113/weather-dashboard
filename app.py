@@ -9,7 +9,9 @@ def get_weather(latitude, longitude):
         "latitude": latitude,
         "longitude": longitude,
         "current": "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature",
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min",
         "timezone": "Asia/Kolkata",
+        "forecast_days": 7,
     }
 
     try:
@@ -17,6 +19,7 @@ def get_weather(latitude, longitude):
         response.raise_for_status()
 
         weather_data = response.json()
+        print(weather_data)
         return weather_data
 
     except requests.exceptions.RequestException:
@@ -98,8 +101,10 @@ def home():
                 weather = get_weather(latitude, longitude)
 
                 if weather:
+                    print(weather["daily"])
                     weather_code = weather["current"]["weather_code"]
                     condition, icon = get_weather_condition(weather_code)
+
                 else:
                     error = "Unable to fetch weather. Please check your internet connection."
             else:
@@ -112,6 +117,7 @@ def home():
         weather=weather,
         condition=condition,
         icon=icon,
+        forecast=weather["daily"] if weather else None,
     )
 
 

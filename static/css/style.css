@@ -181,3 +181,39 @@ button:hover {
         opacity: 0.5;
     }
 }
+.forecast-section {
+    margin: 40px auto;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.forecast-section h2 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.forecast-card {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.92);
+    width: 130px;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card h3 {
+    color: #1a5276;
+    font-size: 16px;
+}
+
+.forecast-card p {
+    color: #444;
+    font-size: 14px;
+}

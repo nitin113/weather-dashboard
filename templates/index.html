@@ -49,6 +49,21 @@
         <p>🕒 Last Updated: {{ weather.current.time }}</p>
         <p>🕐 Current Time: <span id="current-time"></span></p>
     </div>
+    {% if forecast %}
+<div class="forecast-section">
+    <h2>7-Day Weather Forecast</h2>
+
+    {% for day in range(7) %}
+    <div class="forecast-card">
+        <h3>{{ forecast.time[day] }}</h3>
+
+        <p>🌡️ Max: {{ forecast.temperature_2m_max[day] }} °C</p>
+
+        <p>❄️ Min: {{ forecast.temperature_2m_min[day] }} °C</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
 {% endif %}
 <script>
     // Loading message show karna
