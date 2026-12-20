@@ -73,6 +73,13 @@ def get_weather_condition(code):
 
 
 from flask import Flask, render_template, request
+from datetime import datetime
+
+
+def get_day_name(date_string):
+    date_object = datetime.strptime(date_string, "%Y-%m-%d")
+    return date_object.strftime("%A")
+
 
 app = Flask(__name__)
 
@@ -118,6 +125,7 @@ def home():
         condition=condition,
         icon=icon,
         forecast=weather["daily"] if weather else None,
+        get_day_name=get_day_name,
     )
 
 

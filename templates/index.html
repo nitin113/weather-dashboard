@@ -12,81 +12,177 @@
 
 <body>
 
-    <h1>Weather Dashboard</h1>
+    <div class="container">
 
-    <p>Check the current weather of your city</p>
+        <!-- Header -->
+        <header class="header">
+            <h1>☀️ Weather Dashboard</h1>
+            <p>Discover the weather around you</p>
+        </header>
 
-    <form action="/" method="POST">
-        <input
-            type="text"
-            name="city"
-            placeholder="Enter city name"
-            required
-        >
+        <!-- Search Section -->
+        <form action="/" method="POST" class="search-form">
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter your city..."
+                required
+            >
+            <button type="submit">Search Weather</button>
+        </form>
 
-        <button type="submit">Get Weather</button>
-    </form>
-    <div id="loading" style="display: none;">
-    ⏳ Fetching weather data...
-</div>
+        <!-- Loading -->
+        <div id="loading" style="display: none;">
+            ⏳ Fetching weather data...
+        </div>
 
-    {% if error %}
-        <p>{{ error }}</p>
-    {% endif %}
+        <!-- Error -->
+        {% if error %}
+            <div class="error-message">{{ error }}</div>
+        {% endif %}
 
-    {% if city %}
-        <h2>You searched for: {{ city }}</h2>
-    {% endif %}
+        {% if weather %}
 
-    {% if weather %}
-    <div class="weather-card">
-        <h2>{{ city }}</h2>
-        <h1>{{ weather.current.temperature_2m }} °C</h1>
-        <p>{{ icon }} {{ condition }}</p>
-        <p>🌡️ Feels Like: {{ weather.current.apparent_temperature }} °C</p>
-        <p>💧 Humidity: {{ weather.current.relative_humidity_2m }} %</p>
-        <p>💨 Wind Speed: {{ weather.current.wind_speed_10m }} km/h</p>
-        <p>🕒 Last Updated: {{ weather.current.time }}</p>
-        <p>🕐 Current Time: <span id="current-time"></span></p>
+        <!-- Current Weather -->
+        <section class="weather-card">
+
+            <h2>{{ city }}</h2>
+
+            <div class="main-temperature">
+                <h1>{{ weather.current.temperature_2m }}°C</h1>
+                <p>{{ icon }} {{ condition }}</p>
+            </div>
+
+            <!-- Weather Details -->
+            <div class="weather-stats">
+
+                <div class="stat-card">
+                    <span>🌡️</span>
+                    <h3>Feels Like</h3>
+                    <p>{{ weather.current.apparent_temperature }}°C</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>💧</span>
+                    <h3>Humidity</h3>
+                    <p>{{ weather.current.relative_humidity_2m }}%</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>💨</span>
+                    <h3>Wind Speed</h3>
+                    <p>{{ weather.current.wind_speed_10m }} km/h</p>
+                </div>
+
+            </div>
+
+            <div class="time-info">
+                <p>🕒 Weather Updated: {{ weather.current.time }}</p>
+                <p>🕐 Current Time: <span id="current-time"></span></p>
+            </div>
+
+        </section>
+
+        <!-- 7 Day Forecast -->
+        {% if forecast %}
+
+        <section class="forecast-section">
+
+            <h2>7-Day Weather Forecast</h2>
+
+            <div class="forecast-container">
+
+                {% for day in range(7) %}
+
+                <div class="forecast-card">
+
+                    <h3>
+                        <h3>{{ get_day_name(forecast.time[day]) }}</h3>
+                    </h3>
+
+                    <div class="forecast-icon">🌤️</div>
+
+                    <p>Max: {{ forecast.temperature_2m_max[day] }}°C</p>
+
+                    <p>Min: {{ forecast.temperature_2m_min[day] }}°C</p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        {% endif %}
+
+        <!-- Footer -->
+        <footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>🌤️ Weather Dashboard</h2>
+
+        <p class="footer-description">
+            Stay informed about the weather around you.
+            Get real-time weather updates, temperature details,
+            and a 7-day weather forecast for your city.
+        </p>
+
+        <div class="footer-info">
+            <span>🌡️ Live Weather Updates</span>
+            <span>📅 7-Day Forecast</span>
+            <span>📍 City-Based Weather Search</span>
+        </div>
+
+        <p class="api-credit">
+            Weather data provided by
+            <a href="https://open-meteo.com/" target="_blank">
+                Open-Meteo API
+            </a>
+        </p>
+
+        <div class="footer-bottom">
+            <p>Developed by Me using Python, Javascript, Flask, HTML & CSS</p>
+            <p>© 2026 Weather Dashboard. All Rights Reserved.</p>
+        </div>
+
     </div>
-    {% if forecast %}
-<div class="forecast-section">
-    <h2>7-Day Weather Forecast</h2>
 
-    {% for day in range(7) %}
-    <div class="forecast-card">
-        <h3>{{ forecast.time[day] }}</h3>
+</footer>
 
-        <p>🌡️ Max: {{ forecast.temperature_2m_max[day] }} °C</p>
-
-        <p>❄️ Min: {{ forecast.temperature_2m_min[day] }} °C</p>
     </div>
-    {% endfor %}
-</div>
-{% endif %}
-{% endif %}
-<script>
-    // Loading message show karna
-    document.querySelector("form").addEventListener("submit", function() {
-        document.getElementById("loading").style.display = "block";
-    });
 
-    // Page load hone par loading hide karna
-    window.addEventListener("pageshow", function() {
-        document.getElementById("loading").style.display = "none";
-    });
+    <!-- JavaScript -->
+    <script>
 
-    // Current time show karna
-    function updateClock() {
-        const now = new Date();
+        document.querySelector("form").addEventListener("submit", function() {
+            document.getElementById("loading").style.display = "block";
+        });
 
-        document.getElementById("current-time").textContent =
-            now.toLocaleTimeString("en-IN");
-    }
+        window.addEventListener("pageshow", function() {
+            document.getElementById("loading").style.display = "none";
+        });
 
-    updateClock();
-    setInterval(updateClock, 1000);
-</script>
+        function updateClock() {
+
+            const now = new Date();
+
+            const clock = document.getElementById("current-time");
+
+            if (clock) {
+                clock.textContent = now.toLocaleTimeString("en-IN");
+            }
+
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+    </script>
+
 </body>
-
 </html>
